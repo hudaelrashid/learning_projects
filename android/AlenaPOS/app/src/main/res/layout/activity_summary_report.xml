@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#E3F7F9"
+    tools:context=".ui.reports.SummaryReportActivity">
+    <LinearLayout
+        android:id="@+id/linearLayoutTopLeftCorner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+        <ImageView
+            android:id="@+id/imgTopLeftCorner"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:src="@drawable/top_left_corner"
+            />
+
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/btnBackLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:padding="12dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:src="@drawable/back"
+            android:contentDescription="Back"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/headerGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="50dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/reports"
+            android:contentDescription="Reports Icon"/>
+
+        <TextView
+            android:id="@+id/txtTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Summary Reports"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#000000"
+            android:layout_marginStart="16dp"/>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="100dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- ===================================== -->
+            <!-- DATE -->
+            <!-- ===================================== -->
+
+            <TextView
+                android:id="@+id/txtDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="25dp"
+                android:text="Date from 24/06/2025 to 24/06/2025"
+                android:textColor="#738080"
+                android:textStyle="bold"
+                android:textSize="18sp"/>
+
+            <!-- ===================================== -->
+            <!-- CHART -->
+            <!-- ===================================== -->
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="420dp"
+                android:layout_marginTop="20dp">
+
+                <com.github.mikephil.charting.charts.PieChart
+                    android:id="@+id/pieChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"/>
+
+                <!-- CENTER TOTAL -->
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/txtTotal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="34sp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="SDG"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="22sp"/>
+                </LinearLayout>
+
+                <!-- ================================= -->
+                <!-- BANK LABEL -->
+                <!-- ================================= -->
+
+                <LinearLayout
+                    android:id="@+id/layoutCashLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_chart_label"
+                        android:paddingStart="22dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="22dp"
+                        android:paddingBottom="10dp"
+                        android:text="Cash"
+                        android:textColor="#687878"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="10dp"
+                        android:layout_marginStart="35dp"
+                        android:src="@drawable/ic_triangle" />
+
+                </LinearLayout>
+
+                <!-- ================================= -->
+                <!-- CARD LABEL -->
+                <!-- ================================= -->
+
+                <LinearLayout
+                    android:id="@+id/layoutCardLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_chart_label"
+                        android:paddingStart="22dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="22dp"
+                        android:paddingBottom="10dp"
+                        android:text="Card"
+                        android:textColor="#687878"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="10dp"
+                        android:layout_marginStart="35dp"
+                        android:src="@drawable/ic_triangle" />
+
+                </LinearLayout>
+
+                <!-- ================================= -->
+                <!-- QR LABEL -->
+                <!-- ================================= -->
+
+                <LinearLayout
+                    android:id="@+id/layoutQrLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_chart_label"
+                        android:paddingStart="22dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="22dp"
+                        android:paddingBottom="10dp"
+                        android:text="App QR"
+                        android:textColor="#687878"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="10dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_triangle" />
+
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/layoutManualLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_chart_label"
+                        android:padding="10dp"
+                        android:text="Manual"
+                        android:textColor="#687878"
+                        android:textStyle="bold"/>
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="10dp"
+                        android:src="@drawable/ic_triangle"/>
+
+                </LinearLayout>
+
+            </FrameLayout>
+
+            <!-- ===================================== -->
+            <!-- DETAILS -->
+            <!-- ===================================== -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- QR -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="App QR:"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="18sp"/>
+
+                    <TextView
+                        android:id="@+id/txtQrAmount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 SDG"
+                        android:textColor="#738080"
+                        android:textSize="18sp"/>
+                </LinearLayout>
+
+                <!-- CARD -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Card:"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="18sp"/>
+
+                    <TextView
+                        android:id="@+id/txtCardAmount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 SDG"
+                        android:textColor="#738080"
+                        android:textSize="18sp"/>
+                </LinearLayout>
+
+                <!-- CASH -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Cash:"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="18sp"/>
+
+                    <TextView
+                        android:id="@+id/txtCashAmount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 SDG"
+                        android:textColor="#738080"
+                        android:textSize="18sp"/>
+                </LinearLayout>
+                <!-- CASH -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Manual:"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="18sp"/>
+
+                    <TextView
+                        android:id="@+id/txtManualAmount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 SDG"
+                        android:textColor="#738080"
+                        android:textSize="18sp"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- ===================================== -->
+            <!-- BUTTONS -->
+            <!-- ===================================== -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:layout_marginTop="20dp"
+                android:padding="12dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSave"
+                    android:layout_width="100dp"
+                    android:layout_height="64dp"
+                    android:text=""
+                    app:icon="@drawable/save"
+                    app:iconSize="48dp"
+                    android:background="@android:color/transparent"
+                    app:iconTint="@android:color/black"
+                    />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnShare"
+                    android:layout_width="100dp"
+                    android:layout_height="64dp"
+                    android:background="@android:color/transparent"
+                    android:text=""
+                    app:icon="@drawable/share"
+                    app:iconSize="48dp"
+                    app:iconTint="@android:color/black"
+
+                    />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPrint"
+                    android:layout_width="100dp"
+                    android:layout_height="64dp"
+                    android:background="@android:color/transparent"
+                    android:text=""
+                    app:icon="@drawable/print"
+                    app:iconSize="48dp"
+                    app:iconTint="@android:color/black" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

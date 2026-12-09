@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="login_background">#E3F7F9</color>
+    <color name="login_button">#50B0C6</color>
+    <color name="user_logedin_red">#F6B1B1</color>
+</resources>

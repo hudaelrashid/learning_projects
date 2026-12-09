@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="com.sunmi.perm.LED" />
+    <uses-permission android:name="com.sunmi.perm.MSR" />
+    <uses-permission android:name="com.sunmi.perm.ICC" />
+    <uses-permission android:name="com.sunmi.perm.PINPAD" />
+    <uses-permission android:name="com.sunmi.perm.SECURITY" />
+    <uses-permission android:name="com.sunmi.perm.CONTACTLESS_CARD" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+
+    <application
+        android:name=".AlenaPosApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyApp"
+        android:usesCleartextTraffic="true">
+        <activity
+            android:name=".ui.reports.DetailedReportActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.reports.SummaryReportActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.payment.QRReceiptActivity"
+            android:exported="false" />
+
+        <service
+            android:name=".utils.AlenaFirebaseService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".ui.payment.PurchaseConfirmActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.reports.ManualReceiptsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.payment.CardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.users.AddUserActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.payment.ScanQRActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.payment.CashReceiptActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.payment.CashActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.payment.PayTypesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.users.EditUserActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.main.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.NoSystemSplash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.register.RegisterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.account.AccountSuspendedActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.account.AccountSyncActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.register.RegisterFinishActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.register.RegisterContinueActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.login.LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.main.MainActivity"
+            android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"/>
+        </provider>
+    </application>
+
+</manifest>

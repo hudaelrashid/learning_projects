@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#E3F7F9">
+    <LinearLayout
+        android:id="@+id/linearLayoutTopLeftCorner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+        <ImageView
+            android:id="@+id/imgTopLeftCorner"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:contentDescription="Top Corner Img"
+            android:src="@drawable/top_left_corner"
+            />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/btnNavigatorLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:padding="12dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:id="@+id/btnNavigator"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:src="@drawable/navigator_icon"
+            android:contentDescription="Navigator"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+    <!-- Scrollable Content -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/btnNavigatorLayout"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="24dp">
+
+
+            <!-- Scan To Pay -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnScan"
+                android:layout_width="match_parent"
+                android:layout_height="75dp"
+                android:layout_marginBottom="40dp"
+                android:text="OCR Scan"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:gravity="center_vertical"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+
+                app:backgroundTint="#5F6BFF"
+                app:cornerRadius="18dp"
+
+                app:icon="@drawable/scan"
+                app:iconGravity="start"
+                app:iconSize="24dp"
+                app:iconPadding="16dp" />
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnManual"
+                android:layout_width="match_parent"
+                android:layout_height="75dp"
+                android:text="Manual Receipt"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:gravity="center_vertical"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+
+                app:backgroundTint="#D65C7A"
+                app:cornerRadius="18dp"
+
+                app:icon="@drawable/save"
+                app:iconGravity="start"
+                app:iconSize="24dp"
+                app:iconPadding="16dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

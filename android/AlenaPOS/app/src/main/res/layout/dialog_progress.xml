@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="48dp">
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:layout_width="84dp"
+        android:layout_height="84dp"
+        android:indeterminate="true"
+        app:trackThickness="4dp"
+        app:indicatorSize="84dp"
+        app:indicatorColor="@color/login_button" />
+
+    <TextView
+        android:id="@+id/tvMessage"
+        android:layout_width="116dp"
+        android:layout_height="wrap_content"
+        android:text="Please wait."
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/login_button"
+        android:layout_marginTop="12dp" />
+
+</LinearLayout>

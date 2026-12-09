@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/drawer_menu"
+    android:background="@color/white">
+
+    <item
+        android:id="@+id/menu_cashier"
+        android:title="Direct Selling"
+        android:icon="@drawable/direct_selling"/>
+
+    <item
+        android:id="@+id/bill_payments"
+        android:title="Bill Payments"
+        android:icon="@drawable/bill_payment"/>
+
+    <item
+        android:id="@+id/manual_receipts"
+        android:title="Isharak 3alena"
+        android:icon="@drawable/manual_receipt_icon"/>
+
+    <item
+        android:id="@+id/reports"
+        android:title="Reporting"
+        android:icon="@drawable/reports_icon"/>
+
+    <item
+        android:id="@+id/account_info"
+        android:title="Account Info"
+        android:icon="@drawable/account_info_icon"/>
+
+    <item
+        android:id="@+id/change_password"
+        android:title="Change Password"
+        android:icon="@drawable/change_password_icon"/>
+
+    <item
+        android:id="@+id/change_language"
+        android:title="Change Language"
+        android:icon="@drawable/change_language_icon"/>
+
+    <item
+        android:id="@+id/system_settings"
+        android:title="System Settings"
+        android:icon="@drawable/users_icon"/>
+
+    <item
+        android:id="@+id/help"
+        android:title="Help"
+        android:icon="@drawable/help"/>
+    <item
+        android:id="@+id/about"
+        android:title="About Alena"
+        android:icon="@drawable/about_icon"/>
+</menu>

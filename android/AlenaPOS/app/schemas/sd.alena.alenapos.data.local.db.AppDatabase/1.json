@@ -1,0 +1,460 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "d601e210f448983230817d6318debca8",
+    "entities": [
+      {
+        "tableName": "tbl_account",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `merchantId` TEXT, `merchantName` TEXT, `merchantNameAR` TEXT, `terminalId` TEXT, `terminalName` TEXT, `terminalNameAR` TEXT, `merchantCity` TEXT, `serviceId` TEXT, `accNo` TEXT, `bankCode` TEXT, `branchCode` TEXT, `bban` TEXT, `bankId` TEXT, `categoryCode` TEXT, `activationId` TEXT, `activationDate` TEXT, `lastSync` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "merchantId",
+            "columnName": "merchantId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "merchantName",
+            "columnName": "merchantName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "merchantNameAR",
+            "columnName": "merchantNameAR",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "terminalId",
+            "columnName": "terminalId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "terminalName",
+            "columnName": "terminalName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "terminalNameAR",
+            "columnName": "terminalNameAR",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "merchantCity",
+            "columnName": "merchantCity",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "serviceId",
+            "columnName": "serviceId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "accNo",
+            "columnName": "accNo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "bankCode",
+            "columnName": "bankCode",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "branchCode",
+            "columnName": "branchCode",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "bban",
+            "columnName": "bban",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "bankId",
+            "columnName": "bankId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "categoryCode",
+            "columnName": "categoryCode",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "activationId",
+            "columnName": "activationId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "activationDate",
+            "columnName": "activationDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lastSync",
+            "columnName": "lastSync",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "tbl_users",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`userId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `publicUserId` INTEGER NOT NULL, `userName` TEXT, `userPass` TEXT, `Permissions` TEXT, `LastLogin` TEXT, `Suspended` INTEGER NOT NULL, `sync` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "userId",
+            "columnName": "userId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "publicUserId",
+            "columnName": "publicUserId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "userName",
+            "columnName": "userName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "userPass",
+            "columnName": "userPass",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "Permissions",
+            "columnName": "Permissions",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "LastLogin",
+            "columnName": "LastLogin",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "Suspended",
+            "columnName": "Suspended",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync",
+            "columnName": "sync",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "userId"
+          ]
+        }
+      },
+      {
+        "tableName": "tbl_Invoices",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`InvoiceId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `PublicInvoiceID` INTEGER NOT NULL, `InvoiceNo` TEXT, `InvoiceDate` TEXT, `InvoiceType` INTEGER NOT NULL, `Amount` REAL NOT NULL, `ValueOfFee` REAL NOT NULL, `PayType` INTEGER NOT NULL, `Paid` INTEGER NOT NULL, `OrgID` TEXT, `ServiceIID` TEXT, `CustomerNo` TEXT, `CustomerName` TEXT, `AddedInfo` TEXT, `BankID` TEXT, `VoucherNo` TEXT, `Sequence` TEXT, `UserID` INTEGER NOT NULL, `Canceled` INTEGER NOT NULL, `sync` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "InvoiceId",
+            "columnName": "InvoiceId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "PublicInvoiceID",
+            "columnName": "PublicInvoiceID",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "InvoiceNo",
+            "columnName": "InvoiceNo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "InvoiceDate",
+            "columnName": "InvoiceDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "InvoiceType",
+            "columnName": "InvoiceType",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "Amount",
+            "columnName": "Amount",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ValueOfFee",
+            "columnName": "ValueOfFee",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "PayType",
+            "columnName": "PayType",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "Paid",
+            "columnName": "Paid",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "OrgID",
+            "columnName": "OrgID",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ServiceIID",
+            "columnName": "ServiceIID",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "CustomerNo",
+            "columnName": "CustomerNo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "CustomerName",
+            "columnName": "CustomerName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "AddedInfo",
+            "columnName": "AddedInfo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "BankID",
+            "columnName": "BankID",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "VoucherNo",
+            "columnName": "VoucherNo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "Sequence",
+            "columnName": "Sequence",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "UserID",
+            "columnName": "UserID",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "Canceled",
+            "columnName": "Canceled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync",
+            "columnName": "sync",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "InvoiceId"
+          ]
+        }
+      },
+      {
+        "tableName": "tblOrgTypes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`OrgTypeID` INTEGER NOT NULL, `OrgTypeName` TEXT, `OrgTypeNameEn` TEXT, PRIMARY KEY(`OrgTypeID`))",
+        "fields": [
+          {
+            "fieldPath": "OrgTypeID",
+            "columnName": "OrgTypeID",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "OrgTypeName",
+            "columnName": "OrgTypeName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "OrgTypeNameEn",
+            "columnName": "OrgTypeNameEn",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "OrgTypeID"
+          ]
+        }
+      },
+      {
+        "tableName": "tblOrgs",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`OrgID` INTEGER NOT NULL, `OrgTypeID` INTEGER NOT NULL, `OrgName` TEXT, `OrgNameEn` TEXT, PRIMARY KEY(`OrgID`))",
+        "fields": [
+          {
+            "fieldPath": "OrgID",
+            "columnName": "OrgID",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "OrgTypeID",
+            "columnName": "OrgTypeID",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "OrgName",
+            "columnName": "OrgName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "OrgNameEn",
+            "columnName": "OrgNameEn",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "OrgID"
+          ]
+        }
+      },
+      {
+        "tableName": "tblServices",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`ServiceID` INTEGER NOT NULL, `OrgID` INTEGER NOT NULL, `ServiceName` TEXT, `ServiceNameEn` TEXT, `Fees` REAL NOT NULL, PRIMARY KEY(`ServiceID`))",
+        "fields": [
+          {
+            "fieldPath": "ServiceID",
+            "columnName": "ServiceID",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "OrgID",
+            "columnName": "OrgID",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ServiceName",
+            "columnName": "ServiceName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ServiceNameEn",
+            "columnName": "ServiceNameEn",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "Fees",
+            "columnName": "Fees",
+            "affinity": "REAL",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "ServiceID"
+          ]
+        }
+      },
+      {
+        "tableName": "tblBanks",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`BankID` INTEGER NOT NULL, `BankName` TEXT, `BankNameEn` TEXT, PRIMARY KEY(`BankID`))",
+        "fields": [
+          {
+            "fieldPath": "BankID",
+            "columnName": "BankID",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "BankName",
+            "columnName": "BankName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "BankNameEn",
+            "columnName": "BankNameEn",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "BankID"
+          ]
+        }
+      },
+      {
+        "tableName": "tblFees",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`FeesID` INTEGER NOT NULL, `FeesStartLimit` REAL NOT NULL, `FeesEndLimit` REAL NOT NULL, `FeesValue` REAL NOT NULL, PRIMARY KEY(`FeesID`))",
+        "fields": [
+          {
+            "fieldPath": "FeesID",
+            "columnName": "FeesID",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "FeesStartLimit",
+            "columnName": "FeesStartLimit",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "FeesEndLimit",
+            "columnName": "FeesEndLimit",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "FeesValue",
+            "columnName": "FeesValue",
+            "affinity": "REAL",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "FeesID"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'd601e210f448983230817d6318debca8')"
+    ]
+  }
+}
