@@ -1,0 +1,96 @@
+/* 1. Colors and sizes in one place (CSS variables) */
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #4f46e5;
+  --danger: #dc2626;
+  --ok: #16a34a;
+  --radius: 12px;
+}
+
+/* 2. Base */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* 3. Top bar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--card);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
+}
+.topbar h1 { margin: 0; font-size: 1.4rem; }
+
+/* 4. Page width */
+.container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+
+/* 5. Search bar */
+.search { display: flex; gap: 8px; margin-bottom: 16px; }
+.search input { flex: 1; }
+
+/* 6. Inputs */
+input, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+}
+
+/* 7. Buttons */
+.btn {
+  background: var(--primary);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+.btn:disabled { background: #9ca3af; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid #d1d5db; }
+
+/* 8. The cards grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card h3 { margin: 0; }
+.meta, .seats { color: var(--muted); font-size: .9rem; }
+.card .footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 9. Messages */
+.message { padding: 10px 14px; border-radius: 8px; }
+.message.ok { background: #dcfce7; color: var(--ok); }
+.message.error { background: #fee2e2; color: var(--danger); }
+
+/* 10. Popups */
+dialog { border: 0; border-radius: var(--radius); padding: 24px; width: min(420px, 92vw); }
+dialog::backdrop { background: rgba(0, 0, 0, .4); }
+.form { display: flex; flex-direction: column; gap: 10px; }
+.form h2 { margin: 0 0 8px; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; }
