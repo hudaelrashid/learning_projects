@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:login_app/primary_button.dart';
+import 'package:login_app/reset_password_screen.dart';
 import 'package:login_app/social_button.dart';
 import 'package:login_app/app_text_field.dart';
 
@@ -35,7 +36,7 @@ class LoginScreen extends StatelessWidget {
                   isPassword: true,
                   hint: "Enter Your Password",
                 ),
-                buildForgotPasswordRow(),
+                buildForgotPasswordRow(context),
                 const SizedBox(height: 32),
                 PrimaryButton(
                   text: "Continue",
@@ -71,7 +72,7 @@ class LoginScreen extends StatelessWidget {
     );
   }
 
-  Widget buildForgotPasswordRow() {
+  Widget buildForgotPasswordRow(BuildContext context) {
     return Row(
       children: [
         Text(
@@ -83,7 +84,12 @@ class LoginScreen extends StatelessWidget {
         ),
         Spacer(),
         TextButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => ResetPasswordScreen()),
+            );
+          },
           child: Text(
             'Forgot password?',
             style: TextStyle(

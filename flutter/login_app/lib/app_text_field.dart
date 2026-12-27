@@ -6,7 +6,7 @@ class AppTextField extends StatelessWidget {
   final TextInputType type;
   final bool isPassword;
 
-  const AppTextField({
+  AppTextField({
     super.key,
     required this.title,
     required this.hint,
@@ -23,7 +23,7 @@ class AppTextField extends StatelessWidget {
         children: [
           Text(
             title,
-            style: TextStyle(fontWeight: FontWeight.w500, fontSize: 14),
+            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
           ),
           TextFormField(
             obscureText: isPassword,
